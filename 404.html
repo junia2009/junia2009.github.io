@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- ユーザーのサイト(junia2009.github.io)で見つからないページ。
+     ゲームの URL を大文字・小文字ちがいで開いた人を、本当の URL へ送る(/3d_party_game/xxx → /3D_party_game/xxx など)。 -->
+<html lang="ja"><head><meta charset="utf-8">
+<title>ページが見つかりません</title>
+<meta name="robots" content="noindex">
+<script>
+  // 小文字の名前 → 本当の名前(リポジトリ名)
+  const SITES = { '3d_party_game': '3D_party_game', 'myapps': 'MyApps', 'hover-dodge': 'hover-dodge' };
+  const [, first = '', ...rest] = location.pathname.split('/');
+  const real = SITES[first.toLowerCase()];
+  if (real && real !== first) location.replace('/' + [real, ...rest].join('/') + location.search + location.hash);
+</script>
+</head><body style="font-family:sans-serif;text-align:center;padding:40px">
+<p>ページが見つかりませんでした。</p>
+<p><a href="https://junia2009.github.io/3D_party_game/">ドングリンピック</a> ・ <a href="https://junia2009.github.io/hover-dodge/">HOVER DODGE</a> ・ <a href="https://junia2009.github.io/MyApps/">作ったアプリの一覧</a></p>
+</body></html>
